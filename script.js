@@ -1,80 +1,82 @@
-// elementos usados no upload e na pré-visualização
+// Integração da interface original com a API SVM.
 const imageInput = document.getElementById('imageInput');
 const previewContainer = document.getElementById('previewContainer');
 const imagePreview = document.getElementById('imagePreview');
 const dropZone = document.getElementById('dropZone');
 const removeImage = document.getElementById('removeImage');
+const resultBox = document.getElementById('resultBox');
+const predictButton = document.getElementById('predictButton');
 
+let selectedFile = null;
 
-// valida o tipo do arquivo
+function showResult(message) {
+    resultBox.textContent = message;
+}
+
 function validarImagem(file) {
-    if (!file.type.startsWith('image/')) {
-        alert('Por favor, selecione apenas arquivos de imagem.');
+    if (!file || !file.type.startsWith('image/')) {
+        showResult('Selecione um arquivo de imagem válido.');
         return false;
     }
-
+    if (file.size > 5 * 1024 * 1024) {
+        showResult('Imagem muito grande. O limite é 5 MB.');
+        return false;
+    }
     return true;
 }
 
+function selecionarImagem(file) {
+    if (!validarImagem(file)) return;
+    selectedFile = file;
+    const reader = new FileReader();
+    reader.onload = event => {
+        imagePreview.src = event.target.result;
+        previewContainer.style.display = 'block';
+        showResult('Imagem pronta para analisar.');
+        predictButton.disabled = false;
+    };
+    reader.readAsDataURL(file);
+}
 
-// seleção de imagem pelo botão
-imageInput.addEventListener('change', function(event) {
+imageInput.addEventListener('change', event => {
     const file = event.target.files[0];
-
-    if (file && validarImagem(file)) {
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-            imagePreview.src = e.target.result;
-            previewContainer.style.display = 'block';
-        };
-
-        reader.readAsDataURL(file);
-    } else if (file) {
-        imageInput.value = '';
-    }
+    if (file) selecionarImagem(file);
+    else imageInput.value = '';
 });
 
-
-// permite arrastar arquivos sobre a área de upload
-dropZone.addEventListener('dragover', function(event) {
-    event.preventDefault();
-});
-
-
-// destaque visual durante o arraste
-dropZone.addEventListener('dragenter', function () {
-    dropZone.classList.add('drag-active');
-});
-
-dropZone.addEventListener('dragleave', function () {
-    dropZone.classList.remove('drag-active');
-});
-
-
-// recebe a imagem arrastada
-dropZone.addEventListener('drop', function(event) {
+dropZone.addEventListener('dragover', event => event.preventDefault());
+dropZone.addEventListener('dragenter', () => dropZone.classList.add('drag-active'));
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-active'));
+dropZone.addEventListener('drop', event => {
     event.preventDefault();
     dropZone.classList.remove('drag-active');
-
     const file = event.dataTransfer.files[0];
-
-    if (file && validarImagem(file)) {
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-            imagePreview.src = e.target.result;
-            previewContainer.style.display = 'block';
-        };
-
-        reader.readAsDataURL(file);
-    }
+    if (file) selecionarImagem(file);
 });
 
-
-// remove a imagem selecionada
-removeImage.addEventListener('click', function () {
+removeImage.addEventListener('click', () => {
+    selectedFile = null;
     imageInput.value = '';
     imagePreview.src = '';
     previewContainer.style.display = 'none';
+    predictButton.disabled = true;
+    showResult('');
+});
+
+predictButton.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    const formData = new FormData();
+    formData.append('image', selectedFile);
+    predictButton.disabled = true;
+    showResult('Analisando imagem com o SVM...');
+    try {
+        const response = await fetch('/api/predict', { method: 'POST', body: formData });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.erro || 'Falha ao analisar a imagem.');
+        showResult('Expressão prevista: ' + data.expressao + ' (' + data.classe + '). ' + data.aviso);
+    } catch (error) {
+        showResult('Não foi possível classificar: ' + error.message);
+    } finally {
+        predictButton.disabled = !selectedFile;
+    }
 });
