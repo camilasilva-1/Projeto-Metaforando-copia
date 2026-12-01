@@ -31,21 +31,11 @@ python backend/app.py
 
 Em Linux/macOS, ative com `source .venv/bin/activate`. Se o arquivo de modelo não for encontrado, o site abre, mas a previsão retorna indisponível.
 
-## Testar
-
-```bash
-pip install pytest
-python -m pytest -q
-```
-
-Os testes usam modelos simulados e não substituem uma validação real com o arquivo `.joblib` produzido no Colab.
-
 ## Estrutura
 
 - `index.html`, `style.css`, `script.js`, `grafico.png`: site original, com integração no formulário de upload.
 - `backend/app.py`: API Flask, pré-processamento e inferência.
 - `backend/modelo/`: pasta onde o modelo treinado deve ser armazenado localmente.
-- `testes/`: testes básicos de upload, validação e API.
 
 ## Resultados experimentais já relatados pelo grupo
 
@@ -55,7 +45,7 @@ Os testes usam modelos simulados e não substituem uma validação real com o ar
 | SVM | 45,85% | 45,58% |
 | MLP | 36,79% | 24,79% |
 
-Esses valores são resultados relatados nas etapas experimentais; o modelo salvo agora precisa ser validado na aplicação antes de declarar a integração final aprovada.
+Esses valores são resultados relatados nas etapas experimentais; a integração com o modelo real ainda precisa ser verificada na aplicação. Os testes formais serão definidos somente após o recebimento dos critérios.
 
 ## Créditos
 
