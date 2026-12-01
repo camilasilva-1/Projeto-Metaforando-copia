@@ -50,3 +50,11 @@ Esses valores são resultados relatados nas etapas experimentais; a integração
 ## Créditos
 
 Projeto desenvolvido por Giovana, Marcos e Camila (2026). O histórico do frontend original foi preservado por meio de fork.
+
+## Publicar o modelo treinado neste repositório
+
+O arquivo `svm_pipeline.joblib` foi produzido no Colab pela equipe (aprox. 14 MB). Para disponibilizar o aplicativo já com o modelo, abra a pasta `backend/modelo` na aba **Code** do GitHub, clique em **Add file → Upload files**, selecione `svm_pipeline.joblib` e confirme **Commit changes** na `main`. O limite de upload pelo navegador do GitHub comporta esse arquivo. Após isso, qualquer pessoa que clonar o repositório terá também o modelo treinado. Nunca substitua esse arquivo por um modelo de fonte desconhecida.
+
+## Estado da entrega
+
+A MLP (Modelo 3) foi treinada e avaliada separadamente; o SVM foi escolhido para integração por apresentar melhores métricas na comparação da equipe. A API e o frontend foram conectados. A verificação final pelo navegador na máquina que executará o projeto ainda é necessária; os testes formais seguem os critérios da atividade.
