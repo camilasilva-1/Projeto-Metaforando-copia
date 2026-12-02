@@ -30,7 +30,7 @@ function selecionarImagem(file) {
         selectedFile = null;
         imageInput.value = '';
         imagePreview.src = '';
-        previewContainer.style.display = 'block';
+        previewContainer.style.display = 'none';
         predictButton.disabled = true;
         return;
     }
