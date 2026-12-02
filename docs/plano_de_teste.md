@@ -1,4 +1,6 @@
-# Plano de Teste – Módulo de Pré-processamento
+# Plano de Teste – Projeto Integrado de Testes de Software
+
+> Este documento reúne as seções de pré-processamento e validação. Os resultados atuais e consolidados dos três níveis de teste estão em `docs/registro_execucao.md` (02/12/2026). Números de execuções anteriores são históricos.
 
 ## 1. Identificação
 * **Projeto:** Projeto Integrado – Reconhecimento de Expressões Faciais
@@ -165,18 +167,18 @@ Durante a análise dos requisitos, foram identificados alguns pontos que precisa
 - **Dimensões da imagem:** imagens com dimensões diferentes de 48×48 pixels também são aceitas, pois o sistema realiza o redimensionamento durante o processamento.
 - **Formatos aceitos:** foram considerados os formatos PNG, JPG, JPEG, WEBP e BMP, conforme a implementação existente no backend.
 
-## 6. Resultado Geral da Execução
+## 6. Resultado Geral da Execução (02/12/2026)
 
-Os testes foram executados em conjunto utilizando pytest, abrangendo as validações unitárias, os testes de integração e os testes de sistema com Playwright.
+Os três níveis foram executados separadamente com pytest no VS Code, conforme `docs/registro_execucao.md`.
 
-| Categoria | Quantidade de testes | Resultado |
+| Categoria | Testes executados | Resultado |
 |---|---:|---|
-| Testes unitários | 15 | 15 aprovados |
-| Testes de integração | 2 | 2 aprovados |
-| Testes de sistema | 2 | 2 aprovados |
-| **Total** | **19** | **19 aprovados** |
+| Testes unitários | 34 | 34 aprovados |
+| Testes de integração | 4 | 4 aprovados |
+| Testes de sistema | 5 | 5 aprovados |
+| **Total** | **43** | **43 aprovados** |
 
-A execução geral foi concluída com sucesso, sem falhas nos testes. Foi apresentado apenas um aviso de compatibilidade futura relacionado ao plugin Playwright, que não interferiu nos resultados.
+A cobertura total de `src/` foi 80%, superando a meta de 70%. Os testes de sistema apresentaram 1 aviso de compatibilidade futura do pytest/plugin Playwright, sem falhas. As capturas PNG precisam ser enviadas à pasta `docs/evidencias/`.
 
 ## Responsáveis
 

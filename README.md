@@ -52,7 +52,7 @@ Na raiz do projeto:
 .\.venv\Scripts\python.exe -m pytest tests/system -v
 ```
 
-As capturas dos testes de sistema serão geradas em `docs/evidencias/`. Registre resultados e defeitos em `docs/` após executar. O relatório de cobertura já existente (93%) corresponde apenas ao pré-processamento, não à cobertura geral atual.
+**Resultados da execução de 02/12/2026:** 34 testes unitários, 4 de integração e 5 de sistema aprovados (43 no total), com 80% de cobertura geral dos módulos `src/`. Consulte `docs/registro_execucao.md` e `docs/relatorio_cobertura_atual.md`. O arquivo `docs/relatorio_cobertura.txt` é um registro histórico de cobertura do pré-processamento. As capturas automáticas do Playwright devem ser enviadas a `docs/evidencias/`, conforme as instruções da pasta.
 
 O modelo é experimental; não identifica emoções reais e não faz diagnósticos.
 
