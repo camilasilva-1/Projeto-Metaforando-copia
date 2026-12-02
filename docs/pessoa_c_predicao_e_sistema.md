@@ -4,7 +4,7 @@
 - `src/predicao.py`: carrega o arquivo `modelos/svm_pipeline.joblib`, realiza inferência usando PCA + SVM, resolve índices/classes, traduz expressões e formata percentuais quando uma probabilidade real é fornecida.
 - `tests/unit/test_predicao.py`: cinco funções de testes unitários com AAA, `pytest.mark.parametrize`, `pytest.raises` e `Mock` (sete casos coletados devido à parametrização).
 - `tests/integration/test_modelo_real.py`: dois testes usando o arquivo treinado e a cadeia PCA → SVM, com validação da classe e do determinismo.
-- `tests/system/test_sistema_camis.py`: três cenários Playwright (página inicial, classificação real e pré-visualização/remoção), cada um salvando evidência em `docs/evidencias/`.
+- `tests/system/test_sistema.py`: três cenários Playwright (página inicial, classificação real e pré-visualização/remoção), cada um salvando evidência em `docs/evidencias/`.
 
 ## Executar no Windows (PowerShell), a partir da raiz do repositório
 
@@ -12,7 +12,7 @@ Instalar as dependências:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-testes.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
 ```
 
@@ -31,13 +31,13 @@ Integração (Pessoa C), **com o modelo treinado presente**:
 Testes de sistema: manter o Flask aberto em um terminal:
 
 ```powershell
-.\.venv\Scripts\python.exe app/server.py
+.\.venv\Scripts\python.exe -m app.server
 ```
 
 Em outro terminal:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/system/test_sistema_camis.py -v
+.\.venv\Scripts\python.exe -m pytest tests/system/test_sistema.py -v
 ```
 
 As capturas aparecem em `docs/evidencias/`. Se algum teste falhar, registrar o defeito em `docs/` em vez de excluir o teste.
