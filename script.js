@@ -26,7 +26,14 @@ function validarImagem(file) {
 }
 
 function selecionarImagem(file) {
-    if (!validarImagem(file)) return;
+    if (!validarImagem(file)) {
+        selectedFile = null;
+        imageInput.value = '';
+        imagePreview.src = '';
+        previewContainer.style.display = 'block';
+        predictButton.disabled = true;
+        return;
+    }
     selectedFile = file;
     const reader = new FileReader();
     reader.onload = event => {
