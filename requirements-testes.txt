@@ -1,5 +1,0 @@
-# Dependências adicionais apenas para executar as suítes automatizadas.
--r backend/requirements.txt
-pytest>=8,<10
-pytest-cov>=5,<8
-pytest-playwright>=0.5,<1

@@ -1,4 +1,4 @@
-from pathlib import Path
+import os
 from io import BytesIO
 
 from PIL import Image
@@ -15,12 +15,7 @@ def criar_imagem():
 
 def test_limite_tamanho_imagem(page: Page):
 
-    caminho_html = (
-        Path(__file__).resolve().parent.parent
-        / "index.html"
-    )
-
-    page.goto(caminho_html.as_uri())
+    page.goto(os.getenv("METAFORANDO_BASE_URL", "http://127.0.0.1:5000"))
 
     conteudo = criar_imagem()
 

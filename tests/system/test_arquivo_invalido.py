@@ -1,17 +1,12 @@
 
-from pathlib import Path
+import os
 from playwright.sync_api import Page, expect
 
 
 def test_rejeitar_arquivo_invalido(page: Page):
 
     # 1. Localiza e abre a aplicação
-    caminho_html = (
-    Path(__file__).resolve().parent.parent
-    / "index.html"
-)
-
-    page.goto(caminho_html.as_uri())
+    page.goto(os.getenv("METAFORANDO_BASE_URL", "http://127.0.0.1:5000"))
 
     input_arquivo = page.locator("#imageInput")
 

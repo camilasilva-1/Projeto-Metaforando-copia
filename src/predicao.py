@@ -8,7 +8,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-MODELO_PADRAO = Path(__file__).resolve().parents[1] / "modelo" / "svm_pipeline.joblib"
+MODELO_PADRAO = Path(__file__).resolve().parents[1] / "modelos" / "svm_pipeline.joblib"
 
 EXPRESSOES = {
     "angry": "Raiva", "disgust": "Nojo", "fear": "Medo",

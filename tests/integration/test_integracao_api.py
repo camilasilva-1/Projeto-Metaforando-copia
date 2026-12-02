@@ -2,8 +2,8 @@ from io import BytesIO
 
 from PIL import Image
 
-import app as modulo_app
-from app import app
+from app import server as modulo_app
+from app.server import app
 
 def criar_imagem():
     arquivo = BytesIO()

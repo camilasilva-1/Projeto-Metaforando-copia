@@ -1,33 +1,59 @@
-# Metaforando
+# Projeto Integrado de Testes de Software — Metaforando
 
-Aplicação acadêmica de reconhecimento de expressões faciais. Envie uma imagem e veja a classificação feita pelo **SVM**, modelo escolhido após a comparação com K-NN e MLP.
+Projeto acadêmico de classificação experimental de expressões faciais por PCA + SVM.
 
-## Como executar (Windows)
+## Estrutura conforme o PDF da disciplina
 
-**Requisito:** Python **3.12** instalado.
+```text
+app/                    aplicação web e backend Flask
+src/
+    preprocessamento.py
+    validacao.py
+    predicao.py
+modelos/                svm_pipeline.joblib
+tests/
+    conftest.py
+    unit/
+    integration/
+    system/
+docs/                   plano, resultados, cobertura e defeitos
+requirements.txt
+README.md
+```
 
-1. Clique em **Code → Download ZIP**, extraia a pasta e abra no VS Code.
-2. Abra o terminal **PowerShell** na pasta principal do projeto.
-3. Execute os comandos abaixo, em ordem:
+## Instalação no Windows (PowerShell)
+
+Na pasta raiz, com Python 3.12:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
-.\.venv\Scripts\python.exe backend/app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
 ```
 
-4. Acesse **http://127.0.0.1:5000** no navegador.
-5. Escolha uma foto de rosto e clique em **Analisar com SVM**.
+## Iniciar aplicação
 
-**Importante:** mantenha o terminal aberto enquanto usa o site. Para encerrar, pressione **Ctrl + C**. Não abra o `index.html` diretamente: o site precisa do backend Python.
+```powershell
+.\.venv\Scripts\python.exe -m app.server
+```
 
-## Arquivos principais
+Abra http://127.0.0.1:5000. Não abra o HTML como arquivo local, pois a classificação precisa do Flask.
 
-- `index.html`, `style.css` e `script.js`: interface do site.
-- `backend/app.py`: recebe e prepara imagens para o classificador.
-- `backend/modelo/svm_pipeline.joblib`: SVM e PCA já treinados, incluídos no repositório.
-- `backend/requirements.txt`: bibliotecas Python necessárias.
+## Testes
 
-O sistema é experimental e pode errar classificações. Não identifica emoções reais nem realiza diagnósticos de saúde.
+Na raiz do projeto:
 
-**Equipe:** Giovana, Marcos e Camila (2026). Projeto baseado no frontend original do grupo.
+```powershell
+# Unitários + cobertura de src/
+.\.venv\Scripts\python.exe -m pytest tests/unit -v --cov=src --cov-report=term-missing
+# Integração com API e modelo real
+.\.venv\Scripts\python.exe -m pytest tests/integration -v
+# Sistema com Playwright: manter o Flask aberto em outro terminal
+.\.venv\Scripts\python.exe -m pytest tests/system -v
+```
+
+As capturas dos testes de sistema da Camila serão geradas em `docs/evidencias/`. Registre resultados e defeitos em `docs/` após executar. O relatório de cobertura já existente (93%) corresponde apenas ao pré-processamento, não à cobertura geral atual.
+
+O modelo é experimental; não identifica emoções reais e não faz diagnósticos.
+
+**Equipe:** Giovana, Marcos e Camila.

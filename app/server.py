@@ -8,9 +8,10 @@ import cv2
 import numpy as np
 from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, ImageOps, UnidentifiedImageError
+from src.predicao import carregar_modelo, nome_da_classe, formatar_resultado
 
-ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = Path(os.getenv("METAFORANDO_MODEL_PATH", str(ROOT / "backend" / "modelo" / "svm_pipeline.joblib")))
+ROOT = Path(__file__).resolve().parent
+MODEL_PATH = Path(os.getenv("METAFORANDO_MODEL_PATH", str(ROOT.parent / "modelos" / "svm_pipeline.joblib")))
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "bmp"}
 PORT = int(os.getenv("PORT", "5000"))
 
@@ -37,12 +38,7 @@ TRANSLATIONS = {
 def get_pipeline():
     global pipeline
     if pipeline is None:
-        if not MODEL_PATH.is_file():
-            raise FileNotFoundError("Modelo SVM não encontrado. Coloque svm_pipeline.joblib em backend/modelo/.")
-        saved = joblib.load(MODEL_PATH)
-        if not all(key in saved for key in ("svm", "pca", "classes")):
-            raise ValueError("Arquivo de modelo sem svm, pca ou classes.")
-        pipeline = saved
+        pipeline = carregar_modelo(MODEL_PATH)
     return pipeline
 
 
@@ -105,16 +101,10 @@ def predict():
         model = get_pipeline()
         transformed = model["pca"].transform(pixels)
         predicted = model["svm"].predict(transformed)[0]
-        classes = model["classes"]
-        if isinstance(predicted, (int, np.integer)):
-            if predicted < 0 or predicted >= len(classes):
-                raise ValueError("Classe prevista fora do intervalo.")
-            label = str(classes[int(predicted)])
-        else:
-            label = str(predicted)
+        label = nome_da_classe(predicted, model["classes"])
         return jsonify({
             "classe": label,
-            "expressao": TRANSLATIONS.get(label.lower(), label),
+            "expressao": formatar_resultado(label),
             "rosto_detectado": bool(face_found),
             "aviso": "Classificação experimental; não é diagnóstico de emoções ou saúde.",
         })
