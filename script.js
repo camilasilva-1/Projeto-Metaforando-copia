@@ -73,7 +73,7 @@ predictButton.addEventListener('click', async () => {
         const response = await fetch('/api/predict', { method: 'POST', body: formData });
         const data = await response.json();
         if (!response.ok) throw new Error(data.erro || 'Falha ao analisar a imagem.');
-        showResult('Expressão prevista: ' + data.expressao + ' (' + data.classe + '). ' + data.aviso);
+        showResult('Expressão prevista: ' + data.expressao + ' (' + data.classe + '). ' + (data.rosto_detectado ? 'Rosto detectado e recortado. ' : 'Atenção: rosto não detectado; imagem inteira analisada. ') + data.aviso);
     } catch (error) {
         showResult('Não foi possível classificar: ' + error.message);
     } finally {
