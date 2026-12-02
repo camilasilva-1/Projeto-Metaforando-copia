@@ -57,7 +57,7 @@
 
     <!-- Seção 3: Protótipo de Interação com o Modelo (Futura Etapa 2) -->
     <section class="card upload-section">
-      <h2>3. Protótipo da Aplicação (Testar Modelo)</h2>
+      <h2>3. Classificação de expressões faciais</h2>
       <p>Envie uma imagem de um rosto para obter uma classificação experimental de expressão facial com o SVM.</p>
       
       <div class="drop-zone" id="dropZone">
@@ -66,14 +66,27 @@
         <button class="btn-upload" onclick="document.getElementById('imageInput').click()">Selecionar Imagem</button>
       </div>
 
-      <!-- Pré-visualização da imagem submetida -->
+      <!-- Painel de análise: prévia centralizada, ação e resultado -->
       <div id="previewContainer" class="preview-container" style="display: none;">
-        <button id="removeImage" type="button">Remover imagem</button>
-        <h3>Imagem Selecionada:</h3>
-        <img id="imagePreview" src="" alt="Pré-visualização">
-        <button id="predictButton" type="button" class="btn-upload" disabled>Analisar com SVM</button>
-        <div id="resultBox" class="result-box" role="status" aria-live="polite">
-          <p>Imagem pronta para análise.</p>
+        <div class="preview-header">
+          <div>
+            <span class="section-eyebrow">PRÉ-VISUALIZAÇÃO</span>
+            <h3>Imagem selecionada</h3>
+            <p>Confira a foto antes de iniciar a análise.</p>
+          </div>
+          <button id="removeImage" type="button">Remover imagem</button>
+        </div>
+        <div class="image-stage">
+          <img id="imagePreview" src="" alt="Pré-visualização da imagem selecionada">
+        </div>
+        <div class="analysis-actions">
+          <button id="predictButton" type="button" class="btn-upload btn-analyze" disabled>Analisar com SVM</button>
+        </div>
+        <div class="result-panel">
+          <div class="result-heading">Resultado da análise</div>
+          <div id="resultBox" class="result-box" role="status" aria-live="polite">
+            Imagem pronta para análise.
+          </div>
         </div>
       </div>
     </section>
