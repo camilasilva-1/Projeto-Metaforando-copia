@@ -1,4 +1,4 @@
-"""Cinco testes unitários da Pessoa C. Sem depender do modelo real."""
+"""Cinco testes unitários de predição. Sem depender do modelo real."""
 from unittest.mock import Mock
 
 import numpy as np

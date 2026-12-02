@@ -1,4 +1,4 @@
-# Pessoa C (Camila) — Predição, integração e sistema
+# Testes de predição, integração e sistema
 
 ## Arquivos entregues
 - `src/predicao.py`: carrega o arquivo `modelos/svm_pipeline.joblib`, realiza inferência usando PCA + SVM, resolve índices/classes, traduz expressões e formata percentuais quando uma probabilidade real é fornecida.
@@ -16,13 +16,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m playwright install chromium
 ```
 
-Unitários (Pessoa C):
+Unitários:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/unit/test_predicao.py -v
 ```
 
-Integração (Pessoa C), **com o modelo treinado presente**:
+Integração, **com o modelo treinado presente**:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/integration/test_modelo_real.py -v
@@ -50,13 +50,13 @@ Para medir apenas o módulo de predição:
 .\.venv\Scripts\python.exe -m pytest tests/unit/test_predicao.py -v --cov=src.predicao --cov-report=term-missing
 ```
 
-**Atenção:** o relatório de 93% que já existe no projeto mede o módulo de pré-processamento de Gi; não comprova a cobertura de predição.
+**Atenção:** o relatório de 93% que já existe no projeto mede o módulo de pré-processamento; não comprova a cobertura de predição.
 
 ## Nota sobre probabilidades
 
 A versão atual da API `app/server.py` devolve `classe`, `expressao`, `rosto_detectado` e `aviso`. Não devolve probabilidades. A existência de `predict_proba` depende de como o SVM foi treinado. Por isso o teste de integração valida probabilidades entre 0 e 1 e soma próxima de 1 **somente quando o SVM real disponibiliza probabilidades**. Em caso contrário, valida classe e determinismo, sem fabricar resultados.
 
-## Registro de execução da Pessoa C
+## Registro de execução 
 
 | Categoria | Esperado | Executado | Resultado | Evidência |
 |---|---:|---|---|---|

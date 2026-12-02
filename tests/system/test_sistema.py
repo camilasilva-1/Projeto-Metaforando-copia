@@ -1,7 +1,7 @@
-"""Três cenários Playwright da Pessoa C.
+"""Três cenários automatizados com Playwright.
 
 Inicie o Flask antes: python -m app.server
-Depois: pytest tests/test_sistema.py -v
+Depois: pytest tests/system/test_sistema.py -v
 """
 from io import BytesIO
 from pathlib import Path

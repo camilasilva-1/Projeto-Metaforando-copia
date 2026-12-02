@@ -1,4 +1,4 @@
-"""Dois testes de integração da Pessoa C com o arquivo SVM/PCA REAL."""
+"""Dois testes de integração com o arquivo SVM/PCA REAL."""
 import numpy as np
 import pytest
 

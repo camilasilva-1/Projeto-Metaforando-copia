@@ -52,7 +52,7 @@ Na raiz do projeto:
 .\.venv\Scripts\python.exe -m pytest tests/system -v
 ```
 
-As capturas dos testes de sistema da Camila serão geradas em `docs/evidencias/`. Registre resultados e defeitos em `docs/` após executar. O relatório de cobertura já existente (93%) corresponde apenas ao pré-processamento, não à cobertura geral atual.
+As capturas dos testes de sistema serão geradas em `docs/evidencias/`. Registre resultados e defeitos em `docs/` após executar. O relatório de cobertura já existente (93%) corresponde apenas ao pré-processamento, não à cobertura geral atual.
 
 O modelo é experimental; não identifica emoções reais e não faz diagnósticos.
 
