@@ -56,12 +56,14 @@ Para medir apenas o módulo de predição:
 
 A versão atual da API `app/server.py` devolve `classe`, `expressao`, `rosto_detectado` e `aviso`. Não devolve probabilidades. A existência de `predict_proba` depende de como o SVM foi treinado. Por isso o teste de integração valida probabilidades entre 0 e 1 e soma próxima de 1 **somente quando o SVM real disponibiliza probabilidades**. Em caso contrário, valida classe e determinismo, sem fabricar resultados.
 
-## Registro de execução 
+## Registro de execução (02/12/2026)
 
-| Categoria | Esperado | Executado | Resultado | Evidência |
-|---|---:|---|---|---|
-| Unitários | 5 funções / 7 casos coletáveis | Pendente | Pendente | Saída do pytest |
-| Integração real | 2 | Pendente | Pendente | Saída do pytest |
-| Sistema Playwright | 3 | Pendente | Pendente | docs/evidencias/ |
+| Conjunto | Resultado confirmado | Observação |
+|---|---|---|
+| Testes unitários de predição | Aprovados na suíte total de 34 casos | Inclui casos parametrizados e mock |
+| Integração com o modelo treinado | 2 testes aprovados | Suíte total de integração: 4 |
+| Sistema Playwright | 3 testes aprovados neste arquivo | Suíte total de sistema: 5 |
 
-Este documento registra implementação enviada ao GitHub, **não testes executados**. Atualizar a tabela com o resultado real antes da entrega.
+Foram aprovados **43 casos** nas três suítes e atingida cobertura geral de **80%** em `src/`. Os PNGs foram publicados em `docs/evidencias/`. Consulte o detalhamento e as observações em `docs/registro_execucao.md`.
+
+A revisão posterior das mensagens de `assert` nos testes de validação requer uma nova execução para confirmar a versão atual.

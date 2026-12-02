@@ -60,12 +60,13 @@
 | Classificação apresentada na interface | Aprovado | `docs/evidencias/sistema_02_caminho_feliz.png` |
 | Pré-visualização e remoção da imagem | Aprovado | `docs/evidencias/sistema_03_previsualizacao.png` |
 
-**Status:** Aprovado. **Observação:** o aviso não impediu a execução. As imagens são geradas no computador ao executar os testes; o envio delas ao GitHub ainda precisa ser confirmado.
+**Status:** Aprovado. **Observação:** o aviso não impediu a execução. Os três PNGs foram gerados localmente e publicados em `docs/evidencias/` no GitHub.
 
 ## Registro de defeitos e pendências
 
 - Não houve falha nos 43 testes da execução informada.
 - Existe um aviso de compatibilidade futura do plugin Playwright/pytest, sem falha atual.
 - O histórico de defeitos corrigidos está em `docs/registro_defeitos.md`.
-- Anexar os três PNGs de evidências do navegador e, se solicitado para entrega, as capturas do terminal/cobertura.
-- A execução de 02/12/2026 foi confirmada por capturas do terminal, mas os arquivos de evidência ainda não foram verificados no repositório.
+- Três PNGs do navegador anexados ao GitHub em `docs/evidencias/`. O PDF solicita também print ou HTML da cobertura do pytest-cov: o relatório textual já está em `docs/relatorio_cobertura_atual.md`, mas a captura/HTML ainda precisa ser adicionada como artefato.
+- Os arquivos `sistema_01_pagina_inicial.png`, `sistema_02_caminho_feliz.png` e `sistema_03_previsualizacao.png` foram verificados no repositório.
+- Após a rodada registrada, foram adicionadas mensagens explicativas aos `assert` de `tests/unit/test_validacao.py` e mensagens `match` aos cenários `pytest.raises`. Essas alterações preservam os cenários, mas ainda precisam de nova execução para confirmação da versão atual.

@@ -1,19 +1,27 @@
 # Evidências dos testes de sistema
 
-As capturas de tela abaixo são produzidas automaticamente pelo Playwright durante a execução de `tests/system/test_sistema.py`:
+**Situação em 02/12/2026:** os 5 testes de sistema passaram e os três PNGs abaixo foram confirmados no GitHub.
 
-| Arquivo | Cenário |
+| Arquivo | O que mostra |
 |---|---|
-| `sistema_01_pagina_inicial.png` | Página inicial, título e objetivo |
-| `sistema_02_caminho_feliz.png` | Classificação exibida na tela |
-| `sistema_03_previsualizacao.png` | Pré-visualização antes da remoção da imagem |
+| `sistema_01_pagina_inicial.png` | Página inicial e identificação da aplicação |
+| `sistema_02_caminho_feliz.png` | Interface com a classificação retornada pelo modelo |
+| `sistema_03_previsualizacao.png` | Imagem sintética selecionada antes da remoção |
 
-**Situação:** em 02/12/2026 os cinco testes de sistema foram aprovados no computador da equipe, mas as imagens PNG ainda não foram anexadas a esta pasta no GitHub.
+Os arquivos são screenshots criados pelo próprio teste Playwright. A imagem sintética bege serve para testar a interface e **não representa a detecção correta de uma expressão facial real**.
 
-Para gerar novamente:
+Os outros dois testes automatizados verificam arquivo inválido e o limite de tamanho; ambos foram aprovados e estão registrados na saída do pytest.
 
-1. Iniciar `python -m app.server` em um terminal, na raiz do projeto.
-2. Em outro terminal executar `python -m pytest tests/system -v`.
-3. Conferir os arquivos PNG nesta pasta, revisar se mostram o cenário correto e enviá-los ao GitHub.
+Para reproduzir, na raiz do repositório, abra um terminal com:
 
-As capturas dos testes que não geram PNG por padrão (arquivo inválido e limite de tamanho) podem ser registradas com prints da saída do terminal. Não afirmar que os arquivos já foram enviados enquanto não constarem no repositório.
+```powershell
+.\.venv\Scripts\python.exe -m app.server
+```
+
+E outro terminal com:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/system -v
+```
+
+Resultado detalhado: `docs/registro_execucao.md`.
