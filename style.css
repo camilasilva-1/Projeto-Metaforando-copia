@@ -307,3 +307,28 @@ footer {
   .btn-analyze { width: 100%; }
   #removeImage { align-self: flex-start; }
 }
+
+/* Ajustes finais de destaque, mantendo o layout atual */
+#removeImage {
+  background-color: #e43b4c;
+  border-color: #e43b4c;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(228, 59, 76, .14);
+}
+#removeImage:hover {
+  background-color: #c72a3b;
+  border-color: #c72a3b;
+  color: #fff;
+}
+.result-panel {
+  background: #f7f0fa;
+  border: 1px solid #d9bfdf;
+  border-left: 4px solid #6c2b71;
+}
+.result-heading {
+  color: #602365;
+}
+.result-box {
+  background: #eee0f2;
+  color: #38213f;
+}
