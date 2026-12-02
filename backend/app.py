@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 
 import joblib
+import cv2
 import numpy as np
 from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -17,6 +18,14 @@ app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 pipeline = None
+
+# O conjunto de treino contém imagens de rostos em 48 x 48 pixels.
+# A detecção evita reduzir roupas e cenário junto com o rosto.
+face_detector = cv2.CascadeClassifier(
+    cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+)
+if face_detector.empty():
+    raise RuntimeError("Não foi possível carregar o detector de rostos do OpenCV.")
 
 TRANSLATIONS = {
     "angry": "Raiva", "disgust": "Nojo", "fear": "Medo",
@@ -74,7 +83,20 @@ def predict():
         with Image.open(BytesIO(uploaded.read())) as original:
             if original.width * original.height > 20_000_000:
                 return jsonify({"erro": "Imagem com resolução muito alta."}), 400
-            image = ImageOps.exif_transpose(original).convert("L").resize((48, 48), Image.Resampling.BILINEAR)
+            image = ImageOps.exif_transpose(original).convert("L")
+            grayscale = np.asarray(image, dtype=np.uint8)
+
+            # Detecta rostos na imagem original antes de redimensioná-la.
+            detected = face_detector.detectMultiScale(
+                grayscale, scaleFactor=1.1, minNeighbors=4, minSize=(30, 30)
+            )
+            face_found = len(detected) > 0
+            if face_found:
+                # Usa o maior rosto, caso haja várias pessoas na fotografia.
+                x, y, width, height = max(detected, key=lambda face: face[2] * face[3])
+                image = image.crop((int(x), int(y), int(x + width), int(y + height)))
+
+            image = image.resize((48, 48), Image.Resampling.BILINEAR)
             pixels = np.asarray(image, dtype=np.float32).reshape(1, 2304) / 255.0
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
         return jsonify({"erro": "O arquivo não é uma imagem válida."}), 400
@@ -93,6 +115,7 @@ def predict():
         return jsonify({
             "classe": label,
             "expressao": TRANSLATIONS.get(label.lower(), label),
+            "rosto_detectado": bool(face_found),
             "aviso": "Classificação experimental; não é diagnóstico de emoções ou saúde.",
         })
     except (FileNotFoundError, ValueError) as error:
