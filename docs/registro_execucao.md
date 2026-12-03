@@ -62,11 +62,11 @@
 
 **Status:** Aprovado. **Observação:** o aviso não impediu a execução. Os três PNGs foram gerados localmente e publicados em `docs/evidencias/` no GitHub.
 
-## Registro de defeitos e pendências
+## Registro de defeitos e observações
 
 - Não houve falha nos 43 testes da execução informada.
 - Existe um aviso de compatibilidade futura do plugin Playwright/pytest, sem falha atual.
 - O histórico de defeitos corrigidos está em `docs/registro_defeitos.md`.
-- Três PNGs do navegador anexados ao GitHub em `docs/evidencias/`. O PDF solicita também print ou HTML da cobertura do pytest-cov: o relatório textual já está em `docs/relatorio_cobertura_atual.md`, mas a captura/HTML ainda precisa ser adicionada como artefato.
+- Três PNGs do navegador anexados ao GitHub em `docs/evidencias/`. O relatório HTML de cobertura solicitado pelo PDF está publicado em `docs/cobertura_html/index.html`; o resumo textual está em `docs/relatorio_cobertura_atual.md`.
 - Os arquivos `sistema_01_pagina_inicial.png`, `sistema_02_caminho_feliz.png` e `sistema_03_previsualizacao.png` foram verificados no repositório.
-- Após a rodada registrada, foram adicionadas mensagens explicativas aos `assert` de `tests/unit/test_validacao.py` e mensagens `match` aos cenários `pytest.raises`. Essas alterações preservam os cenários, mas ainda precisam de nova execução para confirmação da versão atual.
+- Após a rodada registrada, foram adicionadas mensagens explicativas aos `assert` de `tests/unit/test_validacao.py` e mensagens `match` aos cenários `pytest.raises`. Essas alterações preservam os cenários; a suíte unitária foi executada novamente em 02/12/2026, com **34 aprovados e cobertura total de 80%**. O relatório HTML também foi gerado e enviado ao GitHub.

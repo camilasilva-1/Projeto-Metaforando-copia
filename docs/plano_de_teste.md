@@ -146,7 +146,7 @@ A tabela identifica casos representativos da suíte automatizada; funções para
 - **Evidências:** três PNGs do Playwright no GitHub. O relatório numérico de cobertura está em `docs/relatorio_cobertura_atual.md`.
 - **Defeitos:** os ajustes conhecidos estão em `docs/registro_defeitos.md`; nenhum teste falhou na rodada reportada.
 - **Limitações:** o PNG sintético do caminho feliz valida o fluxo técnico, não a correção científica da expressão prevista. O modelo não faz diagnóstico nem determina emoções reais.
-- **Mudanças posteriores à execução:** mensagens descritivas de `assert` e detalhes da documentação foram revisados após os prints de 02/12; uma nova execução serve para confirmar essa versão.
+- **Validação após a revisão:** os testes unitários foram executados novamente em 02/12/2026, com 34 aprovações e 80% de cobertura; o relatório HTML foi gerado e publicado no GitHub. Os resultados de integração e de sistema são os da rodada registrada anteriormente, pois suas implementações não foram alteradas.
 
 ## 11. Ambiguidades resolvidas
 

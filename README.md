@@ -60,7 +60,7 @@ Para gerar um relatório HTML de cobertura, execute também:
 
 Abra `docs/cobertura_html/index.html` e registre o resultado da rodada atual.
 
-**Resultados da execução de 02/12/2026:** 34 testes unitários, 4 de integração e 5 de sistema aprovados (43 no total), com 80% de cobertura geral dos módulos `src/`. Consulte `docs/registro_execucao.md` e `docs/relatorio_cobertura_atual.md`. O arquivo `docs/relatorio_cobertura.txt` é um registro histórico de cobertura do pré-processamento. As três capturas automáticas do Playwright já estão disponíveis em `docs/evidencias/`. O plano completo está em `docs/plano_de_teste.md`. Após a revisão das mensagens dos testes em 02/12, recomenda-se repetir a suíte unitária e gerar o relatório HTML ou print de cobertura para a entrega.
+**Resultados da execução de 02/12/2026:** 34 testes unitários, 4 de integração e 5 de sistema aprovados (43 no total), com 80% de cobertura geral dos módulos `src/`. Consulte `docs/registro_execucao.md` e `docs/relatorio_cobertura_atual.md`. O arquivo `docs/relatorio_cobertura.txt` é um registro histórico de cobertura do pré-processamento. As três capturas automáticas do Playwright já estão disponíveis em `docs/evidencias/`. O plano completo está em `docs/plano_de_teste.md`. Após a revisão das mensagens dos testes, a suíte unitária foi repetida com **34 aprovações e 80% de cobertura**. O relatório HTML está publicado em `docs/cobertura_html/index.html`.
 
 O modelo é experimental; não identifica emoções reais e não faz diagnósticos.
 
